@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizuca: baixe o jogo</title>
+<meta name="description" content="Quiz entre amigos no mesmo Wi-Fi, com cara de programa de TV.">
+<meta property="og:title" content="Quizuca">
+<meta property="og:description" content="Quiz entre amigos no mesmo Wi-Fi, com cara de programa de TV.">
+<meta property="og:image" content="https://alepl4y.github.io/quizuca/logo.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:28px 20px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;background:#1a0f38 radial-gradient(circle at 50% 20%,#46308f,#120a24 75%) no-repeat}
+img{width:min(86vw,420px)}
+p{font-size:18px;line-height:1.5;max-width:420px;margin:14px 0}
+a.store{display:block;width:min(82vw,340px);margin:8px auto;padding:17px 0;border-radius:32px;background:#f2a51f;color:#2b1500;font-size:19px;font-weight:600;text-decoration:none}
+small,small a{color:#bfb2e6}
+</style>
+</head>
+<body>
+<img src="logo.png" alt="Quizuca">
+<p>Quiz entre amigos no mesmo Wi-Fi, com cara de programa de TV.</p>
+<p id="note" hidden></p>
+<div id="stores"></div>
+<p><small><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></small></p>
+<script>
+// On the launch day, change only this line to true: each phone then goes straight to its own store.
+var LAUNCHED = false;
+
+var ios = { name: "Baixar no iPhone", url: "https://apps.apple.com/app/id6851686794" };
+var android = { name: "Baixar no Android", url: "https://play.google.com/store/apps/details?id=com.quizuca.jogo" };
+var agent = navigator.userAgent;
+var mine = /android/i.test(agent) ? android : /iphone|ipad|ipod/i.test(agent) || /macintosh/i.test(agent) && navigator.maxTouchPoints > 1 ? ios : null;
+
+function offer(store) {
+  var link = document.createElement("a");
+  link.className = "store";
+  link.href = store.url;
+  link.textContent = store.name;
+  document.getElementById("stores").appendChild(link);
+}
+if (LAUNCHED) {
+  (mine ? [mine] : [android, ios]).forEach(offer);
+  if (mine) location.replace(mine.url);
+} else {
+  var note = document.getElementById("note");
+  note.hidden = false;
+  note.textContent = "O Quizuca está em teste e chega em breve às lojas.";
+  if (mine === android) offer({ name: "Já fui convidado para o teste", url: "https://play.google.com/apps/testing/com.quizuca.jogo" });
+}
+</script>
+</body>
+</html>
