@@ -21,6 +21,7 @@ small,small a{color:#bfb2e6}
 <p>Quiz entre amigos no mesmo Wi-Fi, com cara de programa de TV.</p>
 <p id="note" hidden></p>
 <div id="stores"></div>
+<p><small>Precisa de ajuda? Escreva para <a href="mailto:jogosalepl4y@gmail.com">jogosalepl4y@gmail.com</a></small></p>
 <p><small><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></small></p>
 <script>
 // On the launch day, change only this line to true: each phone then goes straight to its own store.
@@ -44,7 +45,7 @@ if (LAUNCHED) {
 } else {
   var note = document.getElementById("note");
   note.hidden = false;
-  note.textContent = "O Quizuca está em teste e chega em breve às lojas.";
+  note.textContent = "O Quizuca chega em breve às lojas.";
   if (mine === android) offer({ name: "Já fui convidado para o teste", url: "https://play.google.com/apps/testing/com.quizuca.jogo" });
 }
 </script>
